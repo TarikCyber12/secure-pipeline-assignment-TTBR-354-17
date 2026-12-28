@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/TarikCyber12/secure-pipeline-assignment-TTBR-354-17/issues"
   },
-  "homepage": "https://github.com/TarikCyber12/secure-pipeline-assignment-TTBR-354-17#readme"
+  "homepage": "https://github.com/TarikCyber12/secure-pipeline-assignment-TTBR-354-17#readme",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }
