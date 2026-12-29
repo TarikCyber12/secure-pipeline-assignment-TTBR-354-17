@@ -56,3 +56,19 @@ jobs:
         with:
           directory: terraform/
 
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+
+  dast-scan:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: zaproxy/action-baseline@v0.12.0
+        continue-on-error: true
+        with:
+          target: 'https://example.com'
+          allow_issue_writing: false
