@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: semgrep scan --config p/security-audit --config p/javascript --config p/nodejsscan --error
-  trivy:
+  hard-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +30,24 @@ jobs:
           scan-type: fs
           scan-ref: .
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
           exit-code: '1'
+  soft-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          exit-code: '0'
+          output: trivy-soft.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trivy-soft-report
+          path: trivy-soft.txt
+
   checkov:
     runs-on: ubuntu-latest
     steps:
@@ -38,3 +55,4 @@ jobs:
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform/
+

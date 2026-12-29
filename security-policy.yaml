@@ -1,0 +1,11 @@
+policy:
+  fail_on:        # HARD GATE
+    - severity: CRITICAL
+    - severity: HIGH
+  warn_on:        # SOFT GATE
+    - severity: MEDIUM
+    - severity: LOW
+  ignore:         # exception, expires in 30 days
+    - cve_id: CVE-2021-23337
+      reason: Accepted temporarily for the lab
+      expires: 2027-01-28
