@@ -20,7 +20,7 @@ jobs:
     container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/security-audit --error
+      - run: semgrep scan --config p/security-audit --config p/javascript --config p/nodejsscan --error
   trivy:
     runs-on: ubuntu-latest
     steps:
