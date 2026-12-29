@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/TarikCyber12/secure-pipeline-assignment-TTBR-354-17#readme",
   "dependencies": {
+    "express": "^5.3.0",
     "lodash": "^4.17.15"
   }
 }

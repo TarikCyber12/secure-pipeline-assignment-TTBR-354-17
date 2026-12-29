@@ -1,13 +1,12 @@
-name: Security Pipeline
+name: Security
 on:
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 jobs:
   gitleaks:
-    name: Secret Scan (Gitleaks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,18 +15,13 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   semgrep:
-    name: SAST (Semgrep)
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
+    container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
       - run: semgrep scan --config p/security-audit --error
-
   trivy:
-    name: SCA (Trivy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,14 +31,10 @@ jobs:
           scan-ref: .
           severity: CRITICAL,HIGH
           exit-code: '1'
-
   checkov:
-    name: IaC Scan (Checkov)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform/
-          soft_fail: false
-
